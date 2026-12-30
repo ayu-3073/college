@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration | GCET Jammu</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="js/student-auth.js"></script>
+    <script defer src="js/validation.js"></script>
+    <script defer src="js/theme.js"></script>
+    <script defer src="js/register.js"></script>
+</head>
+
+<body class="dashboard-body student-app">
+    <header class="dashboard-header student-header">
+        <div class="dashboard-brand">
+            <img src="images/gcetlogo.jpg" alt="GCET Jammu Logo">
+            <div>
+                <h1>GCET Jammu</h1>
+                <p>Student Portal Demonstration</p>
+            </div>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle>Switch theme</button>
+    </header>
+
+    <nav class="dashboard-nav">
+        <ul>
+            <li><a href="index.html">College Home</a></li>
+            <li><a href="students.html">Student Resources</a></li>
+            <li><a href="student-login.html">Student Login</a></li>
+            <li><a href="register.html" class="active" aria-current="page">Register</a></li>
+            <li><a href="login.php">Administrator Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="student-form-main">
+        <section class="student-form-card">
+            <p class="student-eyebrow">CLASSROOM DEMONSTRATION</p>
+            <h2>Create a Student Account</h2>
+            <p class="student-intro">Register a demonstration account to explore the student portal.</p>
+
+            <div class="demo-notice">
+                Do not use a real or reused password. This client-side account system is for classroom demonstration
+                only and is not production authentication.
+            </div>
+
+            <div class="status-message" data-message hidden></div>
+
+            <form id="register-form" novalidate>
+                <div class="student-form-grid">
+                    <div class="student-field">
+                        <label for="full-name">Full Name</label>
+                        <input id="full-name" name="fullName" type="text" maxlength="100"
+                               autocomplete="name" required data-validation="name">
+                        <small class="field-help"><span data-character-count="full-name">0</span>/100 characters</small>
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="roll-number">Roll Number</label>
+                        <input id="roll-number" name="rollNumber" type="text" maxlength="30"
+                               autocomplete="off" required data-validation="roll">
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" maxlength="100"
+                               autocomplete="email" required data-validation="email">
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="mobile">Mobile Number</label>
+                        <input id="mobile" name="mobile" type="tel" inputmode="numeric"
+                               maxlength="10" autocomplete="tel-national" required data-validation="mobile">
+                        <small class="field-help">Enter 10 digits starting with 6, 7, 8, or 9.</small>
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="branch">Branch</label>
+                        <select id="branch" name="branch" required data-validation="choice">
+                            <option value="">Select branch</option>
+                            <option value="CSE">Computer Science Engineering</option>
+                            <option value="ECE">Electronics and Communication Engineering</option>
+                            <option value="EE">Electrical Engineering</option>
+                            <option value="Civil">Civil Engineering</option>
+                            <option value="Mechanical">Mechanical Engineering</option>
+                        </select>
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="semester">Semester</label>
+                        <select id="semester" name="semester" required data-validation="choice">
+                            <option value="">Select semester</option>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                            <option value="3">3rd Semester</option>
+                            <option value="4">4th Semester</option>
+                            <option value="5">5th Semester</option>
+                            <option value="6">6th Semester</option>
+                            <option value="7">7th Semester</option>
+                            <option value="8">8th Semester</option>
+                        </select>
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="gender">Gender</label>
+                        <select id="gender" name="gender" required data-validation="choice">
+                            <option value="">Select gender</option>
+                            <option value="Female">Female</option>
+                            <option value="Male">Male</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="password">Password</label>
+                        <div class="password-input-row">
+                            <input id="password" name="password" type="password" autocomplete="new-password"
+                                   required data-validation="strong-password">
+                            <button class="password-toggle" type="button" data-toggle-password="password"
+                                    aria-pressed="false">Show</button>
+                        </div>
+                        <div class="password-strength" aria-live="polite">
+                            <div class="password-strength-track">
+                                <span id="password-strength-bar"></span>
+                            </div>
+                            <small id="password-strength-label">Password strength: not entered</small>
+                        </div>
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+
+                    <div class="student-field">
+                        <label for="confirm-password">Confirm Password</label>
+                        <div class="password-input-row">
+                            <input id="confirm-password" name="confirmPassword" type="password"
+                                   autocomplete="new-password" required data-match="password">
+                            <button class="password-toggle" type="button"
+                                    data-toggle-password="confirm-password" aria-pressed="false">Show</button>
+                        </div>
+                        <small class="field-error" aria-live="polite"></small>
+                    </div>
+                </div>
+
+                <div class="student-form-actions">
+                    <button class="student-primary-button" type="submit">Create Demonstration Account</button>
+                    <a class="student-secondary-link" href="student-login.html">Already registered? Student login</a>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GCET Jammu. Student login is a classroom demonstration only.</p>
+    </footer>
+</body>
+
+</html>

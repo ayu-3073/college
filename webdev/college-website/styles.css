@@ -2663,3 +2663,446 @@ footer p {
     }
 
 }
+
+/* =====================================================
+   STUDENT DEMONSTRATION PORTAL
+   ===================================================== */
+
+:root[data-theme="dark"] {
+    --primary: #e98a5b;
+    --secondary: #c65d3b;
+    --accent: #9bc49f;
+    --background: #15191c;
+    --white: #20272b;
+    --text: #edf1f2;
+    --muted: #b6c0c4;
+    --border: #3a454b;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+    --shadow-hover: 0 14px 30px rgba(0, 0, 0, 0.32);
+}
+
+.student-header {
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.student-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.student-header-link,
+.theme-toggle {
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 14px;
+    background: var(--white);
+    color: var(--text);
+    font: 600 13px var(--body-font);
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.theme-toggle:hover,
+.student-header-link:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.nav-logout {
+    border: 0;
+    background: transparent;
+    color: var(--white);
+    font: 600 14px var(--body-font);
+    padding: 11px 17px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.nav-logout:hover {
+    background: var(--secondary);
+}
+
+.student-form-main {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 20px 65px;
+}
+
+.student-login-main {
+    max-width: 620px;
+}
+
+.student-form-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    padding: 38px;
+}
+
+.student-form-card h2 {
+    color: var(--primary);
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.student-eyebrow {
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    margin-bottom: 8px;
+}
+
+.student-intro {
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.demo-notice {
+    background: #fff7f2;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--secondary);
+    border-radius: 7px;
+    color: var(--text);
+    font-size: 13px;
+    margin: 0 0 22px;
+    padding: 12px 15px;
+}
+
+:root[data-theme="dark"] .demo-notice {
+    background: #342a25;
+}
+
+.student-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 22px;
+}
+
+.student-field {
+    min-width: 0;
+}
+
+.student-field label {
+    display: block;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.student-field input,
+.student-field select {
+    width: 100%;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: var(--background);
+    color: var(--text);
+    font: 15px var(--body-font);
+    padding: 10px 12px;
+}
+
+.student-field input:focus,
+.student-field select:focus {
+    outline: 3px solid rgba(198, 93, 59, 0.18);
+    border-color: var(--primary);
+}
+
+.student-field input[readonly] {
+    opacity: 0.82;
+    cursor: not-allowed;
+}
+
+.field-help,
+.field-error {
+    display: block;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.field-help {
+    color: var(--muted);
+}
+
+.field-error {
+    color: #b3261e;
+    min-height: 1em;
+}
+
+:root[data-theme="dark"] .field-error {
+    color: #ff9a91;
+}
+
+.student-field [aria-invalid="true"] {
+    border-color: #b3261e;
+}
+
+.password-input-row {
+    display: flex;
+    align-items: stretch;
+    gap: 8px;
+}
+
+.password-toggle {
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 0 13px;
+    background: var(--background);
+    color: var(--primary);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.password-strength {
+    margin-top: 9px;
+}
+
+.password-strength-track {
+    height: 7px;
+    background: var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.password-strength-track span {
+    display: block;
+    width: 0;
+    height: 100%;
+    background: #bd4d43;
+    transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.password-strength-track span[data-strength="medium"] {
+    background: #d99a32;
+}
+
+.password-strength-track span[data-strength="strong"] {
+    background: #56855d;
+}
+
+.password-strength small {
+    color: var(--muted);
+}
+
+.student-form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 25px;
+}
+
+.student-primary-button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 20px;
+    background: var(--primary);
+    color: #fff;
+    font: 600 15px var(--body-font);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.student-primary-button:hover {
+    background: var(--secondary);
+    transform: translateY(-1px);
+}
+
+.student-secondary-link,
+.student-auth-links a {
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.student-secondary-link:hover,
+.student-auth-links a:hover {
+    text-decoration: underline;
+}
+
+.status-message {
+    border-radius: 7px;
+    margin: 0 0 18px;
+    padding: 12px 15px;
+    font-size: 14px;
+}
+
+.status-message[hidden] {
+    display: none;
+}
+
+.status-message.error {
+    background: #fff0ef;
+    border: 1px solid #e8b8b4;
+    color: #8e211b;
+}
+
+.status-message.success {
+    background: #eff8f0;
+    border: 1px solid #bfd9c2;
+    color: #315a37;
+}
+
+.status-message.info {
+    background: var(--background);
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+:root[data-theme="dark"] .status-message.error {
+    background: #3b2524;
+    color: #ffb8b2;
+}
+
+:root[data-theme="dark"] .status-message.success {
+    background: #203326;
+    color: #b7e0bd;
+}
+
+.remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.attempt-count {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 12px;
+}
+
+.student-auth-links {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 24px;
+    padding-top: 18px;
+}
+
+.student-login-card .student-field {
+    margin-bottom: 16px;
+}
+
+.student-profile-summary {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.student-profile-summary .record-card {
+    min-width: 0;
+}
+
+.student-profile-summary strong {
+    overflow-wrap: anywhere;
+}
+
+.profile-edit-button {
+    margin-top: 20px;
+}
+
+.student-service-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.student-service-card h3 {
+    color: var(--primary);
+}
+
+.student-service-card p,
+.student-service-note {
+    color: var(--muted);
+}
+
+.student-service-note {
+    font-size: 13px;
+    margin-top: 16px;
+}
+
+.student-portal-entry {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.student-portal-entry .resource-card {
+    width: 100%;
+}
+
+.student-portal-entry .resource-card a + a {
+    margin-left: 18px;
+}
+
+.resource-unavailable {
+    display: block;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+:root[data-theme="dark"] .academic-update {
+    background: #203326;
+    border-color: #3e6546;
+}
+
+@media (max-width: 700px) {
+    .student-header {
+        flex-direction: column;
+    }
+
+    .student-header-actions {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .student-form-main {
+        padding: 25px 14px 45px;
+    }
+
+    .student-form-card {
+        padding: 25px 20px;
+    }
+
+    .student-form-card h2 {
+        font-size: 24px;
+    }
+
+    .student-form-grid,
+    .student-profile-summary {
+        grid-template-columns: 1fr;
+    }
+
+    .student-form-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .student-primary-button {
+        width: 100%;
+    }
+
+    .student-secondary-link {
+        text-align: center;
+    }
+
+    .student-auth-links {
+        flex-direction: column;
+    }
+
+    .student-portal-entry .resource-card a + a {
+        margin-left: 0;
+        margin-top: 10px;
+    }
+}

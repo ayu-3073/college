@@ -10,6 +10,9 @@
     <title>GCET Jammu | Admit Cards</title>
 
     <link rel="stylesheet" href="styles.css">
+    <script defer src="js/student-auth.js"></script>
+    <script defer src="js/theme.js"></script>
+    <script defer src="js/portal-access.js"></script>
 
 </head>
 
@@ -19,7 +22,7 @@
 
     <!-- ==================== HEADER ==================== -->
 
-    <header class="dashboard-header">
+    <header class="dashboard-header student-header">
 
         <div class="dashboard-brand">
 
@@ -35,6 +38,7 @@
                 <p>Student Portal</p>
 
             </div>
+            <button class="theme-toggle" type="button" data-theme-toggle>Switch theme</button>
 
         </div>
 
@@ -48,33 +52,23 @@
         <ul>
 
             <li>
-                <a href="dashboard.html">
-                    🏠 Home
-                </a>
+                <a href="dashboard.html">Dashboard</a>
             </li>
 
             <li>
-                <a href="admission.html">
-                    🎓 Admission Form
-                </a>
+                <a href="examform.html">Exam Form</a>
             </li>
 
             <li>
-                <a href="exam.html">
-                    📄 Exam Form
-                </a>
+                <a href="admit.html" class="active" aria-current="page">Admit Card</a>
             </li>
 
             <li>
-                <a href="admit.html" class="active">
-                    💼 Admit Card
-                </a>
+                <a href="profile.html">My Profile</a>
             </li>
 
             <li>
-                <a href="#">
-                    🏅 Results
-                </a>
+                <a href="student-login.html" data-logout-link>Logout</a>
             </li>
 
         </ul>
@@ -85,16 +79,6 @@
     <!-- ==================== MAIN ==================== -->
 
     <main class="admit-main">
-
-
-        <!-- ==================== ACADEMIC UPDATE ==================== -->
-
-        <div class="academic-update">
-
-            <span class="status-dot"></span>
-
-
-        </div>
 
 
         <!-- ==================== PAGE HEADING ==================== -->
@@ -108,127 +92,16 @@
             <h2>Admit Cards</h2>
 
             <p class="admit-description">
-                Admit cards released for your eligible examinations.
+                Check whether an admit card is available in the classroom demonstration.
             </p>
 
         </section>
 
 
-        <!-- ==================== ADMIT CARD 1 ==================== -->
-
-        <section class="admit-card">
-
-
-            <div class="admit-icon">
-                MD
-            </div>
-
-
-            <div class="admit-details">
-
-                <h3>
-                    Batch 1999 1st Semester Examination
-                </h3>
-
-                <p class="exam-info">
-                    Batch 1999 1st Semester · Roll number 251203913
-                </p>
-
-
-                <div class="admit-meta">
-
-
-                    <div>
-
-                        <span>Released</span>
-
-                        <strong>
-                            02 Jun 1999
-                        </strong>
-
-                    </div>
-
-
-                    <div>
-
-                        <span>Student</span>
-
-                        <strong>
-                            MONKEY D Luffy
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-
-                <button class="download-admit">
-                    ↓ &nbsp; Download Admit Card
-                </button>
-
-
-            </div>
-
-        </section>
-
-
-        <!-- ==================== ADMIT CARD 2 ==================== -->
-
-        <section class="admit-card">
-
-
-            <div class="admit-icon">
-                AC
-            </div>
-
-
-            <div class="admit-details">
-
-                <h3>
-                    Batch 1999 2nd Semester Examination
-                </h3>
-
-                <p class="exam-info">
-                    Batch 1999 2nd Semester · Roll number 25120423
-                </p>
-
-
-                <div class="admit-meta">
-
-
-                    <div>
-
-                        <span>Released</span>
-
-                        <strong>
-                            02 Jun 1999
-                        </strong>
-
-                    </div>
-
-
-                    <div>
-
-                        <span>Student</span>
-
-                        <strong>
-                          MONKEY D Luffy
-                        </strong>
-
-                    </div>
-
-
-                </div>
-
-
-                <button class="download-admit">
-                    ↓ &nbsp; Download Admit Card
-                </button>
-
-
-            </div>
-
+        <section class="no-form-card">
+            <div class="no-form-icon" aria-hidden="true">AC</div>
+            <h2>No admit cards are available</h2>
+            <p>This classroom demonstration is not connected to a live examination system. No student-specific admit card has been issued.</p>
         </section>
 
 

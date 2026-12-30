@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | GCET Jammu</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="js/student-auth.js"></script>
+    <script defer src="js/validation.js"></script>
+    <script defer src="js/theme.js"></script>
+    <script defer src="js/login.js"></script>
+</head>
+
+<body class="dashboard-body student-app">
+    <header class="dashboard-header student-header">
+        <div class="dashboard-brand">
+            <img src="images/gcetlogo.jpg" alt="GCET Jammu Logo">
+            <div>
+                <h1>GCET Jammu</h1>
+                <p>Student Portal Demonstration</p>
+            </div>
+        </div>
+        <button class="theme-toggle" type="button" data-theme-toggle>Switch theme</button>
+    </header>
+
+    <nav class="dashboard-nav">
+        <ul>
+            <li><a href="index.html">College Home</a></li>
+            <li><a href="students.html">Student Resources</a></li>
+            <li><a href="student-login.html" class="active" aria-current="page">Student Login</a></li>
+            <li><a href="register.html">Register</a></li>
+            <li><a href="login.php">Administrator Login</a></li>
+        </ul>
+    </nav>
+
+    <main class="student-form-main student-login-main">
+        <section class="student-form-card student-login-card">
+            <p class="student-eyebrow">STUDENT PORTAL</p>
+            <h2>Welcome Back</h2>
+            <p class="student-intro">Sign in with the email address or roll number used during registration.</p>
+
+            <div class="demo-notice">
+                Classroom demonstration only. The browser stores a salted password hash, not your entered password.
+                Do not use real or reused credentials.
+            </div>
+
+            <div class="status-message" data-message hidden></div>
+
+            <form id="login-form" novalidate>
+                <div class="student-field">
+                    <label for="identifier">Email or Roll Number</label>
+                    <input id="identifier" name="identifier" type="text" autocomplete="username" required>
+                    <small class="field-error" aria-live="polite"></small>
+                </div>
+
+                <div class="student-field">
+                    <label for="password">Password</label>
+                    <div class="password-input-row">
+                        <input id="password" name="password" type="password"
+                               autocomplete="current-password" required>
+                        <button class="password-toggle" type="button" data-toggle-password="password"
+                                aria-pressed="false">Show</button>
+                    </div>
+                    <small class="field-error" aria-live="polite"></small>
+                </div>
+
+                <label class="remember-option" for="remember-me">
+                    <input id="remember-me" name="remember" type="checkbox">
+                    Remember my email or roll number on this device
+                </label>
+
+                <p class="attempt-count">Failed login attempts: <strong data-attempt-count>0</strong></p>
+
+                <div class="student-form-actions">
+                    <button class="student-primary-button" type="submit">Student Login</button>
+                </div>
+            </form>
+
+            <div class="student-auth-links">
+                <a href="forgot-password.html">Forgot password?</a>
+                <a href="register.html">Create a demonstration account</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GCET Jammu. Student login is separate from administrator login.</p>
+    </footer>
+</body>
+
+</html>

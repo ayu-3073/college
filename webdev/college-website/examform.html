@@ -10,6 +10,9 @@
     <title>GCET Jammu | Exam Forms</title>
 
     <link rel="stylesheet" href="styles.css">
+    <script defer src="js/student-auth.js"></script>
+    <script defer src="js/theme.js"></script>
+    <script defer src="js/portal-access.js"></script>
 
 </head>
 
@@ -19,7 +22,7 @@
 
     <!-- ==================== HEADER ==================== -->
 
-    <header class="dashboard-header">
+    <header class="dashboard-header student-header">
 
         <div class="dashboard-brand">
 
@@ -35,6 +38,7 @@
                 <p>Student Portal</p>
 
             </div>
+            <button class="theme-toggle" type="button" data-theme-toggle>Switch theme</button>
 
         </div>
 
@@ -48,33 +52,23 @@
         <ul>
 
             <li>
-                <a href="dashboard.html">
-                    🏠 Home
-                </a>
+                <a href="dashboard.html">Dashboard</a>
             </li>
 
             <li>
-                <a href="admission.html">
-                    🎓 Admission Form
-                </a>
+                <a href="profile.html">My Profile</a>
             </li>
 
             <li>
-                <a href="exam.html" class="active">
-                    📄 Exam Form
-                </a>
+                <a href="examform.html" class="active" aria-current="page">Exam Form</a>
             </li>
 
             <li>
-                <a href="#">
-                    💼 Admit Card
-                </a>
+                <a href="admit.html">Admit Card</a>
             </li>
 
             <li>
-                <a href="#">
-                    🏅 Results
-                </a>
+                <a href="student-login.html" data-logout-link>Logout</a>
             </li>
 
         </ul>
