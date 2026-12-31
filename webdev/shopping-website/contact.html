@@ -40,24 +40,31 @@
       <form id="contact-form" novalidate>
         <div class="form-row">
           <label>Full name
-            <input name="name" type="text" placeholder="Your name" required>
-            <small></small>
+            <input name="name" type="text" placeholder="Your name" autocomplete="name" minlength="2" required aria-describedby="name-error">
+            <small class="field-error" id="name-error" aria-live="polite"></small>
           </label>
           <label>Email address
-            <input name="email" type="email" placeholder="you@example.com" required>
-            <small></small>
+            <input name="email" type="email" placeholder="you@example.com" autocomplete="email" required aria-describedby="email-error">
+            <small class="field-error" id="email-error" aria-live="polite"></small>
           </label>
         </div>
+        <label>Phone
+          <input name="phone" type="tel" placeholder="+91 98765 43210" autocomplete="tel" required aria-describedby="phone-error">
+          <small class="field-error" id="phone-error" aria-live="polite"></small>
+        </label>
         <label>Subject
           <input name="subject" type="text" placeholder="How can we help?" required>
-          <small></small>
+          <small class="field-error" aria-live="polite"></small>
         </label>
         <label>Message
           <textarea name="message" rows="6" placeholder="Tell us a little more..." required></textarea>
-          <small></small>
+          <small class="field-error" aria-live="polite"></small>
         </label>
-        <button class="button button-primary" type="submit">Send message <span>→</span></button>
-        <p class="form-success" hidden>Thanks! Your message has been sent successfully.</p>
+        <div class="form-actions">
+          <button class="button button-primary" type="submit">Submit</button>
+          <button class="button button-secondary" type="reset">Reset</button>
+        </div>
+        <p class="form-success" role="status" hidden>Thanks! Your message has been sent successfully.</p>
       </form>
     </section>
   </main>

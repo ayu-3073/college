@@ -3,10 +3,22 @@
 
     const THEME_KEY = 'gcet_theme_preference';
 
+    function readTheme() {
+        try {
+            return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+        } catch (error) {
+            return 'light';
+        }
+    }
+
     function applyTheme(theme) {
         const selectedTheme = theme === 'dark' ? 'dark' : 'light';
         document.documentElement.dataset.theme = selectedTheme;
-        localStorage.setItem(THEME_KEY, selectedTheme);
+        try {
+            localStorage.setItem(THEME_KEY, selectedTheme);
+        } catch (error) {
+            // Theme still applies for this page when browser storage is unavailable.
+        }
 
         document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
             const nextTheme = selectedTheme === 'dark' ? 'light' : 'dark';
@@ -16,7 +28,7 @@
     }
 
     function initialize() {
-        applyTheme(localStorage.getItem(THEME_KEY) || 'light');
+        applyTheme(readTheme());
 
         document.querySelectorAll('[data-theme-toggle]').forEach(function (button) {
             button.addEventListener('click', function () {

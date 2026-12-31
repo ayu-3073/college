@@ -7,6 +7,22 @@
     const ATTEMPTS_KEY = 'gcet_student_failed_login_attempts';
     const PBKDF2_ITERATIONS = 120000;
 
+    function readStorage(storage, key) {
+        try {
+            return storage.getItem(key);
+        } catch (error) {
+            throw new Error('Browser storage is unavailable. Enable site storage and try again.');
+        }
+    }
+
+    function writeStorage(storage, key, value) {
+        try {
+            storage.setItem(key, value);
+        } catch (error) {
+            throw new Error('Browser storage is unavailable or full. Your changes were not saved.');
+        }
+    }
+
     function normalizeEmail(email) {
         return String(email || '').trim().toLowerCase();
     }
@@ -16,7 +32,7 @@
     }
 
     function getStudents() {
-        const savedStudents = localStorage.getItem(STUDENTS_KEY);
+        const savedStudents = readStorage(localStorage, STUDENTS_KEY);
 
         if (savedStudents === null) {
             return [];
@@ -29,7 +45,10 @@
             throw new Error('Saved student data could not be read. Clear the classroom demo data and register again.');
         }
 
-        if (!Array.isArray(students)) {
+        if (!Array.isArray(students) || students.some(function (student) {
+            return !student || typeof student !== 'object' ||
+                typeof student.email !== 'string' || typeof student.rollNumber !== 'string';
+        })) {
             throw new Error('Saved student data is not in the expected format.');
         }
 
@@ -37,7 +56,7 @@
     }
 
     function saveStudents(students) {
-        localStorage.setItem(STUDENTS_KEY, JSON.stringify(students));
+        writeStorage(localStorage, STUDENTS_KEY, JSON.stringify(students));
     }
 
     function findStudent(identifier) {
@@ -170,14 +189,19 @@
         }));
 
         if (rememberIdentifier) {
-            localStorage.setItem(REMEMBER_KEY, String(identifier || '').trim());
+            writeStorage(localStorage, REMEMBER_KEY, String(identifier || '').trim());
         } else {
-            localStorage.removeItem(REMEMBER_KEY);
+            try { localStorage.removeItem(REMEMBER_KEY); } catch (error) { /* Optional preference. */ }
         }
     }
 
     function getCurrentStudent() {
-        const savedSession = sessionStorage.getItem(SESSION_KEY);
+        let savedSession;
+        try {
+            savedSession = readStorage(sessionStorage, SESSION_KEY);
+        } catch (error) {
+            return null;
+        }
         if (!savedSession) {
             return null;
         }
@@ -192,21 +216,23 @@
     }
 
     function clearSession() {
-        sessionStorage.removeItem(SESSION_KEY);
+        try { sessionStorage.removeItem(SESSION_KEY); } catch (error) { /* Storage may be disabled. */ }
     }
 
     function getRememberedIdentifier() {
-        return localStorage.getItem(REMEMBER_KEY) || '';
+        try { return readStorage(localStorage, REMEMBER_KEY) || ''; } catch (error) { return ''; }
     }
 
     function getFailedLoginAttempts() {
-        const attempts = Number.parseInt(localStorage.getItem(ATTEMPTS_KEY) || '0', 10);
+        let stored;
+        try { stored = readStorage(localStorage, ATTEMPTS_KEY); } catch (error) { return 0; }
+        const attempts = Number.parseInt(stored || '0', 10);
         return Number.isFinite(attempts) && attempts >= 0 ? attempts : 0;
     }
 
     function recordFailedLogin() {
         const attempts = getFailedLoginAttempts() + 1;
-        localStorage.setItem(ATTEMPTS_KEY, String(attempts));
+        try { writeStorage(localStorage, ATTEMPTS_KEY, String(attempts)); } catch (error) { /* Optional counter. */ }
         return attempts;
     }
 
